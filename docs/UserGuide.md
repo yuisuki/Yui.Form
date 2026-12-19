@@ -1,6 +1,6 @@
 # Yui.Forms 使用手册
 
-[项目主页](../README.md) · [控件图鉴](ControlGallery.md) · [逐控件示例](ControlExamples.md) · [综合业务案例](ApplicationExamples.md) · [版本更新](../CHANGELOG.md)
+[项目主页](../README.md) · [多腔体看板与组装指南](ChamberGuide.md) · [控件图鉴](ControlGallery.md) · [逐控件示例](ControlExamples.md) · [综合业务案例](ApplicationExamples.md) · [版本更新](../CHANGELOG.md)
 
 ## 目录
 
@@ -98,6 +98,8 @@ if (dlg.ShowDialogOn(this) == DialogResult.OK)
 
 工业采集线程无需手写 `InvokeRequired` / `BeginInvoke`，以下高频组件内置跨线程安全推送：
 
+- `YChamberView.PostSnapshot / PostTagValues / PostActuatorPosition / PostGasPort / PostValveOpenRatio / PostHeater(...)`（内置 Latest-Wins 高频帧合并）
+- `YChamberPanel.BindChamber(...)`、`YAxisModule.PostFeedback / PostPosition(...)`、`YThermalModule.PostTelemetry(...)`、`YVacuumModule.PostPressure(...)`、`YValveModule.PostState(...)`
 - `YLogView.Post(...)`、`YThermalZoneBar.PostZones(...)`、`YMotionJogPanel.PostFeedback(...)`
 - `YE84SignalPanel.PostPort(...)`、`YIoMonitor.PostState / PostStates(...)`、`YConnectionStatus.PostState(...)`
 - `YProgressBar.PostValue(...)`、`YStatusBadge.PostStatus(...)`、`YToast.Post(...)`、`YNotification.Post(...)`
@@ -182,6 +184,7 @@ Controls.Add(tree);
   ```
 - **多通道工艺曲线 (`YProcessCurveEditor`)**：支持左右双 Y 轴同步绘制理论 Ramp-Soak 配方曲线与虚线实测曲线，可拖拽圆点实时调参。
 - **SEMI E84 握手信号 (`YE84SignalPanel`)**：采用零分配 `[Flags]` 位掩码 `YuiE84Signals` 高频刷新 1–6 联 LoadPort，自动按 `OHT → 设备` / `设备 → OHT` 分组并标红 `ES` 异常。
+- **多腔体 2D/2.5D 看板与可视化组装 (`YChamberView` + `YChamberPanel` + 4 个单 HWND 模组条)**：`YChamberView` 支持 6 种预设模板（`Bonding / Process / Cooling / LoadLock / Bake / Empty`）3 秒搭出 4~8 腔总览，双击放大详图，点击 `YEditLayout` 或调用 `OpenAssemblerDialog()` 打开所见即所得可视化组装工作台，支持按 ID 批量 `PostSnapshot`、点位字典 `PostTagValues`、超时看门狗 `YStaleAfterSeconds` 及 `YChamberPanel.BindChamber(view)` 一行联动（详见 [多腔体看板与组装指南](ChamberGuide.md)）。
 - **工艺腔室状态卡片 (`YChamberCard`)**：一套卡片适配键合腔、解键合腔、热盘、冷盘与涂胶清洗工位，集中展示状态胶囊、在片晶圆、进度条与 2 列 PV/SV 指标。
 - **视觉、运动与热工**：`YWaferMap`（Die 级晶圆图）、`YTrayMap`（二维矩阵料盘）、`YVisionView`（像素探测 + 矩形/圆形/旋转框 ROI）、`YMotionJogPanel`（失焦/报警自动急停点动面板）、`YThermalZoneBar`（32 路温区偏差棒图）、`YGauge`（线性/对数高真空仪表），以及 `YLoadPortMap`、`YRobotArmView`、`YTrendChart`、`YIoMonitor`、`YAlarmList`、`YHexView`、`YReplayTimeline`。
 
@@ -216,7 +219,7 @@ authBar.LoginRequested += (_, _) =>
 | 表格填满容器但列宽未自适应 | `Dock = Fill` 控制外框；开启 `YAutoColumnWidth = true` 让列宽跟随容器。 |
 | 跨线程刷新抛出异常 | 优先调用控件内置的 `Post*` 线程安全方法，或使用 `BeginInvoke` 切回 UI 线程。 |
 | 双击表格无法进入编辑 | 检查 `YAllowEditing = true`、目标列的 `Editable = true`，合并格需额外开启 `YAllowMergedCellEditing`。 |
-| 找不到手册中的新控件/属性 | 对照 [版本更新](../CHANGELOG.md) 核对项目当前安装的 NuGet 包版本是否为 `1.0.0`。 |
+| 找不到手册中的新控件/属性 | 对照 [版本更新](../CHANGELOG.md) 核对项目当前安装的 NuGet 包版本是否为 `1.1.0`。 |
 
 ---
 

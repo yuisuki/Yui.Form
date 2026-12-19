@@ -1,7 +1,8 @@
 # Yui.Forms 控件图鉴
 
-下图来自 Yui.Forms 1.0.0 的实际 WinForms 渲染（共 70 个公开控件）。每个控件的用法链接会打开对应的 C# 示例。
+下图来自 Yui.Forms 1.1.0 的实际 WinForms 渲染（共 76 个公开控件）。每个控件的用法链接会打开对应的 C# 示例。
 
+- [多腔体看板与设备模组（v1.1.0）](#多腔体看板与设备模组v110)
 - [节点流程](#节点流程)
 - [窗体与基础控件](#窗体与基础控件)
 - [Element Plus 1.0 全套通用组件](#element-plus-10-全套通用组件)
@@ -10,6 +11,46 @@
 - [上位机状态与料槽](#上位机状态与料槽)
 - [导航与反馈](#导航与反馈)
 - [半导体地图、视觉与热工](#半导体地图视觉与热工)
+
+## 多腔体看板与设备模组（v1.1.0）
+
+### YChamberView
+
+单 HWND 半导体 2D/2.5D 腔体视图（6 种预设秒出、自适应 4~8 腔平铺、内置所见即所得可视化组装工作台、Latest-Wins 高频 `PostSnapshot` 与通讯超时看门狗） · [专题指南](ChamberGuide.md) · [使用方法](ControlExamples.md#ychamberview)
+
+![YChamberView 2.5D 腔体剖视](images/controls/YChamberView.png)
+
+- [6 腔整机总览看板（浅色）](images/YChamberDashboardLight.png) · [6 腔总览看板（深色）](images/YChamberDashboardDark.png) · [腔体可视化组装工作台](images/YChamberAssemblerDark.png) · [2D 工程剖面](images/YChamber2DView.png)
+
+### YChamberPanel
+
+可拼接腔体控制面板容器（`Stack / Grid / Free` 自动排版、子模组健康汇总、腔体级互锁锁定与 `BindChamber` 遥测联动） · [使用方法](ControlExamples.md#ychamberpanel)
+
+![YChamberPanel 腔体模组容器](images/controls/YChamberPanel.png)
+
+### YAxisModule
+
+纯 GDI+ 单 HWND 轻量伺服轴控模组（支持 Compact/Standard/Detailed、横竖排、失焦防飞车点动与 Latest-Wins `PostFeedback`） · [使用方法](ControlExamples.md#yaxismodule)
+
+![YAxisModule 轻量轴控模组](images/controls/YAxisModule.png)
+
+### YThermalModule
+
+纯 GDI+ 单 HWND 温区控制条（PV/SV 等宽读数、输出功率条、启停切换与 `PostTelemetry`） · [使用方法](ControlExamples.md#ythermalmodule)
+
+![YThermalModule 温控模组](images/controls/YThermalModule.png)
+
+### YVacuumModule
+
+纯 GDI+ 单 HWND 真空计模组（科学计数法压强显示、对数真空刻度条、抽气/破空按钮与 `PostPressure`） · [使用方法](ControlExamples.md#yvacuummodule)
+
+![YVacuumModule 真空计模组](images/controls/YVacuumModule.png)
+
+### YValveModule
+
+纯 GDI+ 单 HWND 气缸/阀门控制条（OPN/CLS/ALM 限位状态灯、开/关控制与 `PostState`） · [使用方法](ControlExamples.md#yvalvemodule)
+
+![YValveModule 阀门模组](images/controls/YValveModule.png)
 
 ## 节点流程
 

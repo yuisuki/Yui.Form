@@ -4,6 +4,7 @@
 
 | 版本 | 更新说明 |
 | --- | --- |
+| 1.1.0 | [1.1.0：半导体多腔体 2D/2.5D 看板（YChamberView）、可视化组装工作台、工业级高频遥测与 4 个单 HWND 设备模组](docs/releases/1.1.0.md) |
 | 1.0.0 | [1.0.0 正式版：YForm/YPage/YModalForm 三层应用框架、24 个 Element Plus 通用组件、XML IntelliSense 与 70 控件全量验收](docs/releases/1.0.0.md) |
 | 0.2.2 | [47 个公开控件商业级体验升级：开箱右键菜单、后台线程安全推送、全库高精度抗锯齿与设计器默认尺寸优化](docs/releases/0.2.2.md) |
 | 0.2.1 | [YFlowEditor 开箱即用工作台、YFlowMonitor 生产流程监控视图与全库高精度去毛边抗锯齿](docs/releases/0.2.1.md) |

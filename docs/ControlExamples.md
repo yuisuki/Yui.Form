@@ -852,3 +852,79 @@ var splitter = new YSplitter { Dock = DockStyle.Fill, YOrientation = Orientation
 splitter.Panel1.Controls.Add(new YTree { Dock = DockStyle.Fill });
 splitter.Panel2.Controls.Add(new YTransfer { Dock = DockStyle.Fill });
 ```
+
+### YChamberView
+
+```csharp
+var pm1 = new YChamberView
+{
+    Size = new Size(340, 260),
+    YChamberName = "PM-1 键合腔",
+    YPreset = YuiChamberPreset.Bonding,
+    YStaleAfterSeconds = 5
+};
+pm1.ChamberDoubleClicked += (_, _) => pm1.OpenAssemblerDialog(this);
+pm1.PostSnapshot(new YuiChamberSnapshot
+{
+    State = YuiChamberState.Running,
+    TemperatureC = 265.0,
+    PressureTorr = 3.2e-5,
+    HasWafer = true,
+    WaferId = "W08",
+    RecipeStep = "Step 3/5 · 键合",
+    Progress = 68,
+    ExtraMetric = "22.4 kN"
+}.WithActuator("Z1", 12.0).WithValve("SV-1", 0.0));
+```
+
+### YChamberPanel
+
+```csharp
+var panel = new YChamberPanel
+{
+    Size = new Size(420, 420),
+    YChamberName = "键合腔 PM-1",
+    YLayoutMode = YuiChamberLayoutMode.Stack
+};
+panel.Controls.AddRange([
+    new YAxisModule { YModuleKey = "Z1", YAxisName = "Z 顶针轴", YAxisRange = "0,50", Height = 94 },
+    new YThermalModule { YModuleKey = "HZ-1", YZoneName = "主加热盘", Height = 72 },
+    new YVacuumModule { YModuleKey = "VAC-1", YGaugeName = "腔室真空计", Height = 76 },
+    new YValveModule { YModuleKey = "SV-1", YValveName = "传片门阀", Height = 48 }
+]);
+panel.BindChamber(pm1); // 自动将 pm1 的快照实时同步到右侧各模组
+```
+
+### YAxisModule
+
+```csharp
+var axis = new YAxisModule { YModuleKey = "X1", YAxisName = "X 龙门轴", YAxisRange = "0,300", Height = 96 };
+axis.PostFeedback(new YuiAxisFeedback(124.85, servoEnabled: true, homed: true), target: 180.0);
+axis.MoveRequested += (_, e) => { /* 下发点动/步进命令到运动控制卡 */ };
+```
+
+### YThermalModule
+
+```csharp
+var thermal = new YThermalModule { YModuleKey = "HZ-1", YZoneName = "主加热盘", Height = 74 };
+thermal.PostTelemetry(264.8, 265.0, 42, isHeating: true);
+thermal.ToggleHeatRequested += (_, _) => { /* 切换温控器启停 */ };
+```
+
+### YVacuumModule
+
+```csharp
+var vacuum = new YVacuumModule { YModuleKey = "VAC-1", YGaugeName = "腔室真空计", Height = 78 };
+vacuum.PostPressure(3.2e-5, isPumping: false);
+vacuum.PumpRequested += (_, _) => { /* 启动抽真空 */ };
+vacuum.VentRequested += (_, _) => { /* 启动 N2 破空 */ };
+```
+
+### YValveModule
+
+```csharp
+var valve = new YValveModule { YModuleKey = "SV-1", YValveName = "传片门阀", Height = 48 };
+valve.PostState(openSensor: false, closeSensor: true);
+valve.OpenRequested += (_, _) => { /* 打开门阀 */ };
+valve.CloseRequested += (_, _) => { /* 关闭门阀 */ };
+```
