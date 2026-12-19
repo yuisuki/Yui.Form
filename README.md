@@ -99,11 +99,11 @@ public sealed class MainForm : YForm
 | [逐控件 C# 示例](docs/ControlExamples.md) | 每个控件可直接复制运行的最小 C# 接入代码 |
 | [流程编排与监控指南](docs/FlowGuide.md) | `YFlowEditor` 10 种节点详解与 `YFlowMonitor` 工业接入范式 |
 | [综合业务案例](docs/ApplicationExamples.md) | 报警、通讯、配方、工序、点位与多联 LP 完整场景 |
-| [版本更新](CHANGELOG.md) | 各版本更新记录与 `1.1.0` 发布说明 |
+| [版本更新](CHANGELOG.md) | 各版本更新记录与 `1.1.1` 发布说明 |
 
 ---
 
 ## 问题反馈与联系作者
 
-- **GitHub Issues**：https://github.com/Pxyui/Yui.Form/issues
+- **GitHub Issues**：https://github.com/yuisuki/Yui.Form/issues
 - **作者邮箱**：`yuisukir@qq.com` / `yuisukir@gmail.com`

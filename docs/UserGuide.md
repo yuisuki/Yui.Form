@@ -219,7 +219,7 @@ authBar.LoginRequested += (_, _) =>
 | 表格填满容器但列宽未自适应 | `Dock = Fill` 控制外框；开启 `YAutoColumnWidth = true` 让列宽跟随容器。 |
 | 跨线程刷新抛出异常 | 优先调用控件内置的 `Post*` 线程安全方法，或使用 `BeginInvoke` 切回 UI 线程。 |
 | 双击表格无法进入编辑 | 检查 `YAllowEditing = true`、目标列的 `Editable = true`，合并格需额外开启 `YAllowMergedCellEditing`。 |
-| 找不到手册中的新控件/属性 | 对照 [版本更新](../CHANGELOG.md) 核对项目当前安装的 NuGet 包版本是否为 `1.1.0`。 |
+| 找不到手册中的新控件/属性 | 对照 [版本更新](../CHANGELOG.md) 核对项目当前安装的 NuGet 包版本是否为 `1.1.1`。 |
 
 ---
 
@@ -227,5 +227,5 @@ authBar.LoginRequested += (_, _) =>
 
 如果你在接入、调试或二次开发过程中遇到任何疑问，欢迎随时联系：
 
-- **GitHub Issues**（推荐，请附上 `Yui.Forms` 版本、目标框架与复现步骤）：[https://github.com/Pxyui/Yui.Form/issues](https://github.com/Pxyui/Yui.Form/issues)
+- **GitHub Issues**（推荐，请附上 `Yui.Forms` 版本、目标框架与复现步骤）：[https://github.com/yuisuki/Yui.Form/issues](https://github.com/yuisuki/Yui.Form/issues)
 - **作者邮箱**：`yuisukir@qq.com`

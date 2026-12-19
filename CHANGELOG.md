@@ -4,6 +4,7 @@
 
 | 版本 | 更新说明 |
 | --- | --- |
+| 1.1.1 | [1.1.1：NuGet 官方品牌图标与 .snupkg 符号包、仓库与文档链接迁移至 yuisuki/Yui.Form、YChamberView 代码生成排序优化](docs/releases/1.1.1.md) |
 | 1.1.0 | [1.1.0：半导体多腔体 2D/2.5D 看板（YChamberView）、可视化组装工作台、工业级高频遥测与 4 个单 HWND 设备模组](docs/releases/1.1.0.md) |
 | 1.0.0 | [1.0.0 正式版：YForm/YPage/YModalForm 三层应用框架、24 个 Element Plus 通用组件、XML IntelliSense 与 70 控件全量验收](docs/releases/1.0.0.md) |
 | 0.2.2 | [47 个公开控件商业级体验升级：开箱右键菜单、后台线程安全推送、全库高精度抗锯齿与设计器默认尺寸优化](docs/releases/0.2.2.md) |

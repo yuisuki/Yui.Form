@@ -15,45 +15,45 @@ dotnet add package Yui.Forms
 
 | 6 腔整机总览看板 + 右侧联动控制（浅色） | 6 腔总览看板（深色主题） |
 | :---: | :---: |
-| ![6 腔总览看板 浅色](https://raw.githubusercontent.com/Pxyui/Yui.Form/main/docs/images/YChamberDashboardLight.png) | ![6 腔总览看板 深色](https://raw.githubusercontent.com/Pxyui/Yui.Form/main/docs/images/YChamberDashboardDark.png) |
+| ![6 腔总览看板 浅色](https://raw.githubusercontent.com/yuisuki/Yui.Form/main/docs/images/YChamberDashboardLight.png) | ![6 腔总览看板 深色](https://raw.githubusercontent.com/yuisuki/Yui.Form/main/docs/images/YChamberDashboardDark.png) |
 
 | 所见即所得「腔体可视化组装工作台」（浅色） | 所见即所得「腔体可视化组装工作台」（深色） |
 | :---: | :---: |
-| ![腔体可视化组装工作台 浅色](https://raw.githubusercontent.com/Pxyui/Yui.Form/main/docs/images/YChamberAssemblerLight.png) | ![腔体可视化组装工作台 深色](https://raw.githubusercontent.com/Pxyui/Yui.Form/main/docs/images/YChamberAssemblerDark.png) |
+| ![腔体可视化组装工作台 浅色](https://raw.githubusercontent.com/yuisuki/Yui.Form/main/docs/images/YChamberAssemblerLight.png) | ![腔体可视化组装工作台 深色](https://raw.githubusercontent.com/yuisuki/Yui.Form/main/docs/images/YChamberAssemblerDark.png) |
 
 ### 2. Element Plus 通用组件全家桶
-![Yui.Forms Element Plus 通用组件全家桶](https://raw.githubusercontent.com/Pxyui/Yui.Form/main/docs/images/YuiElementShowcase.png)
+![Yui.Forms Element Plus 通用组件全家桶](https://raw.githubusercontent.com/yuisuki/Yui.Form/main/docs/images/YuiElementShowcase.png)
 
 ### 3. 三层应用架构（`YForm + YNavMenu + YPage + YTree + YTransfer`）
 
 | 浅色主题（Light） | 深色主题（Dark · 一键切换） |
 | :---: | :---: |
-| ![YForm 浅色三层架构](https://raw.githubusercontent.com/Pxyui/Yui.Form/main/docs/images/YFormShellLight.png) | ![YForm 深色三层架构](https://raw.githubusercontent.com/Pxyui/Yui.Form/main/docs/images/YFormShellDark.png) |
+| ![YForm 浅色三层架构](https://raw.githubusercontent.com/yuisuki/Yui.Form/main/docs/images/YFormShellLight.png) | ![YForm 深色三层架构](https://raw.githubusercontent.com/yuisuki/Yui.Form/main/docs/images/YFormShellDark.png) |
 
 ### 4. 节点流程编排 (`YFlowEditor`) 与生产流程实时监控 (`YFlowMonitor`)
-![YFlowMonitor 动态运行演示](https://raw.githubusercontent.com/Pxyui/Yui.Form/main/docs/images/YFlowMonitorDemo.gif)
+![YFlowMonitor 动态运行演示](https://raw.githubusercontent.com/yuisuki/Yui.Form/main/docs/images/YFlowMonitorDemo.gif)
 
-![YFlowEditor 开箱即用工作台](https://raw.githubusercontent.com/Pxyui/Yui.Form/main/docs/images/controls/YFlowEditor.png)
+![YFlowEditor 开箱即用工作台](https://raw.githubusercontent.com/yuisuki/Yui.Form/main/docs/images/controls/YFlowEditor.png)
 
 ### 5. 半导体工艺、工业上位机与虚拟树表格精选
 
 | 虚拟树形表格 (`YTreeGrid` · 10 万行虚拟滚动) | 晶圆厚度 / TTV 热力图 (`YWaferHeatmap`) |
 | :---: | :---: |
-| ![YTreeGrid](https://raw.githubusercontent.com/Pxyui/Yui.Form/main/docs/images/controls/YTreeGrid.png) | ![YWaferHeatmap](https://raw.githubusercontent.com/Pxyui/Yui.Form/main/docs/images/controls/YWaferHeatmap.png) |
+| ![YTreeGrid](https://raw.githubusercontent.com/yuisuki/Yui.Form/main/docs/images/controls/YTreeGrid.png) | ![YWaferHeatmap](https://raw.githubusercontent.com/yuisuki/Yui.Form/main/docs/images/controls/YWaferHeatmap.png) |
 
 | 多通道工艺曲线 (`YProcessCurveEditor`) | 工艺腔室状态卡 (`YChamberCard`) |
 | :---: | :---: |
-| ![YProcessCurveEditor](https://raw.githubusercontent.com/Pxyui/Yui.Form/main/docs/images/controls/YProcessCurveEditor.png) | ![YChamberCard](https://raw.githubusercontent.com/Pxyui/Yui.Form/main/docs/images/controls/YChamberCard.png) |
+| ![YProcessCurveEditor](https://raw.githubusercontent.com/yuisuki/Yui.Form/main/docs/images/controls/YProcessCurveEditor.png) | ![YChamberCard](https://raw.githubusercontent.com/yuisuki/Yui.Form/main/docs/images/controls/YChamberCard.png) |
 
 | SEMI E84 握手信号 (`YE84SignalPanel`) | 工业视觉与 ROI (`YVisionView`) |
 | :---: | :---: |
-| ![YE84SignalPanel](https://raw.githubusercontent.com/Pxyui/Yui.Form/main/docs/images/controls/YE84SignalPanel.png) | ![YVisionView](https://raw.githubusercontent.com/Pxyui/Yui.Form/main/docs/images/controls/YVisionView.png) |
+| ![YE84SignalPanel](https://raw.githubusercontent.com/yuisuki/Yui.Form/main/docs/images/controls/YE84SignalPanel.png) | ![YVisionView](https://raw.githubusercontent.com/yuisuki/Yui.Form/main/docs/images/controls/YVisionView.png) |
 
 | 伺服点动安全面板 (`YMotionJogPanel`) | 触控全键盘 (`YVirtualKeyboard`) |
 | :---: | :---: |
-| ![YMotionJogPanel](https://raw.githubusercontent.com/Pxyui/Yui.Form/main/docs/images/controls/YMotionJogPanel.png) | ![YVirtualKeyboard](https://raw.githubusercontent.com/Pxyui/Yui.Form/main/docs/images/controls/YVirtualKeyboard.png) |
+| ![YMotionJogPanel](https://raw.githubusercontent.com/yuisuki/Yui.Form/main/docs/images/controls/YMotionJogPanel.png) | ![YVirtualKeyboard](https://raw.githubusercontent.com/yuisuki/Yui.Form/main/docs/images/controls/YVirtualKeyboard.png) |
 
-![Yui.Forms 精选模组总览](https://raw.githubusercontent.com/Pxyui/Yui.Form/main/docs/images/YuiFormsShowcase.png)
+![Yui.Forms 精选模组总览](https://raw.githubusercontent.com/yuisuki/Yui.Form/main/docs/images/YuiFormsShowcase.png)
 
 ## 核心能力（76 个公开控件 + 完整桌面框架）
 
@@ -65,9 +65,9 @@ dotnet add package Yui.Forms
 
 ## 文档导航
 
-- [完整使用手册](https://github.com/Pxyui/Yui.Form/blob/main/docs/UserGuide.md) · [多腔体看板与组装指南](https://github.com/Pxyui/Yui.Form/blob/main/docs/ChamberGuide.md) · [控件图鉴（76 控件实拍）](https://github.com/Pxyui/Yui.Form/blob/main/docs/ControlGallery.md) · [逐控件 C# 示例](https://github.com/Pxyui/Yui.Form/blob/main/docs/ControlExamples.md) · [流程编排与监控指南](https://github.com/Pxyui/Yui.Form/blob/main/docs/FlowGuide.md) · [版本更新](https://github.com/Pxyui/Yui.Form/blob/main/CHANGELOG.md)
+- [完整使用手册](https://github.com/yuisuki/Yui.Form/blob/main/docs/UserGuide.md) · [多腔体看板与组装指南](https://github.com/yuisuki/Yui.Form/blob/main/docs/ChamberGuide.md) · [控件图鉴（76 控件实拍）](https://github.com/yuisuki/Yui.Form/blob/main/docs/ControlGallery.md) · [逐控件 C# 示例](https://github.com/yuisuki/Yui.Form/blob/main/docs/ControlExamples.md) · [流程编排与监控指南](https://github.com/yuisuki/Yui.Form/blob/main/docs/FlowGuide.md) · [版本更新](https://github.com/yuisuki/Yui.Form/blob/main/CHANGELOG.md)
 
 ## 问题反馈与联系作者
 
-- **GitHub Issues**：https://github.com/Pxyui/Yui.Form/issues
+- **GitHub Issues**：https://github.com/yuisuki/Yui.Form/issues
 - **作者邮箱**：`yuisukir@qq.com` / `yuisukir@gmail.com`
