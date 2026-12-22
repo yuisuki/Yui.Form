@@ -1,7 +1,7 @@
 # Yui.Forms
 
 面向 WinForms 桌面软件、工业上位机与半导体设备软件的 **Element Plus 现代风格 UI 框架**。  
-原生支持 Windows 上的 `.NET 8 / 9 / 10` 与 `.NET Framework 4.8 / 4.8.1`，**零第三方运行时依赖**，内建 **XML IntelliSense 文档**与 **776 条中文设计器属性/事件说明**。
+原生支持 Windows 上的 `.NET 8 / 9 / 10` 与 `.NET Framework 4.8 / 4.8.1`，**零第三方运行时依赖**，内建 **全局品牌主色换肤（`YuiTheme.AccentColor`）**、**60 个零依赖矢量图标（`YuiIcons`）**、**XML IntelliSense 文档**与 **782 条中文设计器属性/事件说明**。
 
 ## 快速安装
 

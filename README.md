@@ -1,7 +1,7 @@
 # Yui.Forms
 
 面向 WinForms 桌面软件、工业上位机与半导体设备软件的 **Element Plus 现代扁平圆角风格 UI 框架**。  
-原生支持 Windows 上的 **.NET 8 / 9 / 10** 与 **.NET Framework 4.8 / 4.8.1**，**零额外第三方 NuGet 运行时依赖**，内置浅色/深色双主题、高对比度适配、XML IntelliSense 文档与 **776 条中文设计器属性/事件说明**。
+原生支持 Windows 上的 **.NET 8 / 9 / 10** 与 **.NET Framework 4.8 / 4.8.1**，**零额外第三方 NuGet 运行时依赖**，内置浅色/深色双主题、全局品牌主色一键换肤（`YuiTheme.AccentColor`）、60 个零依赖矢量图标（`YuiIcons`）、高对比度适配、XML IntelliSense 文档与 **782 条中文设计器属性/事件说明**。
 
 [![NuGet](https://img.shields.io/nuget/v/Yui.Forms.svg?style=flat-square)](https://www.nuget.org/packages/Yui.Forms/)
 [![Downloads](https://img.shields.io/nuget/dt/Yui.Forms.svg?style=flat-square)](https://www.nuget.org/packages/Yui.Forms/)
@@ -99,7 +99,7 @@ public sealed class MainForm : YForm
 | [逐控件 C# 示例](docs/ControlExamples.md) | 每个控件可直接复制运行的最小 C# 接入代码 |
 | [流程编排与监控指南](docs/FlowGuide.md) | `YFlowEditor` 10 种节点详解与 `YFlowMonitor` 工业接入范式 |
 | [综合业务案例](docs/ApplicationExamples.md) | 报警、通讯、配方、工序、点位与多联 LP 完整场景 |
-| [版本更新](CHANGELOG.md) | 各版本更新记录与 `1.1.1` 发布说明 |
+| [版本更新](CHANGELOG.md) | 各版本更新记录与 `1.2.0` 发布说明 |
 
 ---
 
