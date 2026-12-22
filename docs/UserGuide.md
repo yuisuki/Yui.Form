@@ -1,40 +1,51 @@
 # Yui.Forms 使用手册
 
-[项目主页](../README.md) · [多腔体看板与组装指南](ChamberGuide.md) · [控件图鉴](ControlGallery.md) · [逐控件示例](ControlExamples.md) · [综合业务案例](ApplicationExamples.md) · [版本更新](../CHANGELOG.md)
+[项目主页](../README.md) · [多腔体看板](ChamberGuide.md) · [流程编排与监控](FlowGuide.md) · [树表与平面表](examples/tree-grid-table.md) · [控件图鉴](ControlGallery.md) · [逐控件示例](ControlExamples.md) · [综合业务案例](ApplicationExamples.md) · [版本更新](../CHANGELOG.md)
+
+> 本手册面向初次接入与日常开发，按**「安装起步 → 三层架构 → 主题换肤 → 矢量图标 → 后台线程规范 → 专题直达 → 常见问题」**组织。需要查单个控件的最小代码请看 [逐控件 C# 示例](ControlExamples.md)，需要看真实渲染图请看 [控件图鉴](ControlGallery.md)。
 
 ## 目录
 
 - [1. 安装与快速开始](#1-安装与快速开始)
 - [2. 三层应用架构：YForm / YPage / YModalForm](#2-三层应用架构yform--ypage--ymodalform)
-- [3. 主题、布局与后台线程 Post* 规范](#3-主题布局与后台线程-post-规范)
-- [4. YFlowEditor 节点流程编辑器](#4-yfloweditor-节点流程编辑器)
-- [5. YTreeGrid 树形与平面表格](#5-ytreegrid-树形与平面表格)
-- [6. 半导体工艺、地图与视觉运动控件](#6-半导体工艺地图与视觉运动控件)
-- [7. Element Plus 全套通用组件、触控键盘与分级权限](#7-element-plus-全套通用组件触控键盘与分级权限)
-- [8. 常见问题排查](#8-常见问题排查)
-- [9. 问题反馈与联系作者](#9-问题反馈与联系作者)
+- [3. 主题模式、全局换主色与高 DPI 规范](#3-主题模式全局换主色与高-dpi-规范)
+- [4. 零依赖矢量图标体系（YuiIcons 与 4 大高频控件）](#4-零依赖矢量图标体系yuiicons-与-4-大高频控件)
+- [5. 后台线程安全推送规范（Post* 全家桶）](#5-后台线程安全推送规范post-全家桶)
+- [6. 核心专题导航](#6-核心专题导航)
+- [7. 常见问题排查](#7-常见问题排查)
+- [8. 问题反馈与联系作者](#8-问题反馈与联系作者)
 
 ---
 
 ## 1. 安装与快速开始
 
-Yui.Forms 面向 Windows Forms 项目，原生支持 **.NET 8 / 9 / 10** 和 **.NET Framework 4.8 / 4.8.1**，无任何第三方运行时依赖。
+`Yui.Forms` 原生支持 Windows 上的 **.NET 8 / 9 / 10** 和 **.NET Framework 4.8 / 4.8.1**，无任何第三方运行时依赖。
 
-### 方式一：命令行安装
+### 方式一：安装 NuGet 包到现有项目
 
 ```powershell
 dotnet add package Yui.Forms
 ```
 
-### 方式二：Visual Studio NuGet 管理器
+或在 Visual Studio 中右键项目 → **管理 NuGet 程序包** → 搜索 `Yui.Forms` 安装。重新生成后按 `Ctrl+Alt+X` 即可在工具箱 **Yui.Forms** 分组中拖放全部 **73 个工具箱控件**；在属性窗口的 **Yui.Forms** 分类下可直接查看 **782 条中文属性与事件说明**。
 
-1. 右键目标 WinForms 项目 → **管理 NuGet 程序包** → 搜索 `Yui.Forms` 并安装（如需试用预发布版，勾选 **包括预发行版**）。
-2. 重新生成项目后，打开窗体设计器并按 `Ctrl+Alt+X` 展开工具箱，在 **Yui.Forms** 分组中即可拖放全部控件。
-3. 选中任意控件后，在属性窗口的 **Yui.Forms** 分类下可直接查看中文属性与事件说明。
+### 方式二：使用 `dotnet new yui-winforms` 开箱模板（v1.2.0）
 
-### 最简窗体示例
+```powershell
+# 从仓库本地安装一次模板
+dotnet new install .\templates\yui-winforms
+
+# 一键创建现代 WinForms 工程（默认 net8.0-windows）
+dotnet new yui-winforms -n MyEquipmentHmi
+
+# 可选目标框架：net8.0-windows / net9.0-windows / net10.0-windows / net48
+dotnet new yui-winforms -n MyLegacyHmi --Framework net48
+```
+
+### 最小运行示例
 
 ```csharp
+using System.Drawing;
 using System.Windows.Forms;
 using Yui.Forms;
 
@@ -45,187 +56,209 @@ public sealed class DemoForm : YForm
         Text = "设备调试 · Yui.Forms";
         ClientSize = new Size(960, 620);
 
-        var button = new YButton
+        var btn = new YButton
         {
             Text = "开始检测",
+            YIcon = YuiIconKind.Play,
             YVariant = YuiButtonVariant.Primary,
             Dock = DockStyle.Top,
             Height = 38
         };
-        button.Click += (_, _) => YToast.Success(this, "检测任务已下发");
-        Controls.Add(button);
+        btn.Click += (_, _) => ShowToast("检测任务已下发", YuiToastKind.Success);
+        Controls.Add(btn);
     }
 }
 ```
 
-> **提示**：让主窗体继承 `YForm` 可获得整窗主题联动；所有 `Y*` 控件也均可直接放入标准 WinForms `Form` 中使用。
+> **提示**：主窗体继承 `YForm` 可获得整窗主题联动；所有 `Y*` 控件也可以直接放入标准 WinForms `Form` 中独立使用。
 
 ---
 
 ## 2. 三层应用架构：YForm / YPage / YModalForm
 
-`Yui.Forms 1.0.0` 提供了清晰的三层窗体/页面体系，覆盖主窗体、菜单切页与业务弹窗：
-
-| 角色 | 基类 | 适用场景 | 核心特性 |
+| 层级 | 基类 | 适用场景 | 核心能力 |
 | --- | --- | --- | --- |
-| **主窗体外壳** | `YForm` | 软件主窗口 | `YChromeStyle = System`（Win10/11 DWM 主题标题栏）或 `Custom`（Element Plus 自绘标题栏、`YSubtitle`、`YShowThemeToggle`、Aero Snap、任务栏安全最大化）；`TopLevel = false` 嵌套时自动隐藏标题栏并同步父窗体主题 |
-| **菜单/Tab 子页** | `YPage` | 左侧菜单切换的业务页 | 基于 `UserControl` 零窗体句柄负担，自动继承主窗体主题；内置 `YShowHeader` / `YPageTitle` / `YPageSubtitle`、`OnPageEnter` / `OnPageLeave` 进出生命周期与 `ShowToast` |
-| **业务操作弹窗** | `YModalForm` | 新建/编辑/参数确认弹窗 | 可直接在 VS 设计器继承拖放；`DisplayRectangle` 自动避让 48px 标题栏与可选 56px 底部「取消/确定」栏（`YShowFooter` + `ConfirmClosing` 拦截校验）；`ShowDialogOn(owner)` 自动同步主题 |
+| **主窗体外壳** | `YForm` | 软件主窗口 | `YChromeStyle = System`（Win10/11 DWM 主题标题栏）或 `Custom`（Element Plus 自绘标题栏、`YSubtitle`、`YShowThemeToggle`、Aero Snap、高 DPI 任务栏安全最大化）；`TopLevel = false` 嵌套时自动隐藏重复标题栏并同步父窗体主题 |
+| **业务子页** | `YPage` | 侧边菜单 / Tab 切换页面 | 基于 `UserControl` 零窗体句柄负担，自动继承主窗体主题；内置 `YShowHeader` / `YPageTitle` / `YPageSubtitle`、`OnPageEnter` / `OnPageLeave` 生命周期与 `ShowToast` |
+| **业务弹窗** | `YModalForm` | 新建 / 编辑 / 确认对话框 | 支持 VS 设计器继承拖放；`DisplayRectangle` 自动避让标题栏与可选底部「取消/确定」栏（`YShowFooter` + `ConfirmClosing` 拦截校验）；`ShowDialogOn(owner)` 自动同步主题 |
 
 ```csharp
-// 1) 业务子页：直接继承 YPage
+// 1) 业务子页：继承 YPage
 public sealed class RecipePage : YPage
 {
     public RecipePage()
     {
         YShowHeader = true;
         YPageTitle = "配方管理";
-        YPageSubtitle = "自动继承主窗体 Light / Dark 主题";
+        YPageSubtitle = "自动继承主窗体明暗与品牌主色";
         YPadding = new Padding(16);
     }
 
     protected override void OnPageEnter() => ShowToast("已进入配方管理页");
 }
 
-// 2) 业务弹窗：直接继承 YModalForm 并通过 ShowDialogOn 打开
-using var dlg = new YModalForm { Text = "新建配方", ClientSize = new Size(420, 260), YShowFooter = true };
-dlg.ConfirmClosing += (_, e) => { /* 校验失败时设 e.Cancel = true */ };
+// 2) 业务弹窗：使用或继承 YModalForm，并用 ShowDialogOn 打开
+using var dlg = new YModalForm
+{
+    Text = "新建配方",
+    ClientSize = new Size(420, 260),
+    YShowFooter = true,
+    YConfirmText = "保存配置",
+    YCancelText = "取消"
+};
+dlg.ConfirmClosing += (_, e) => { /* 校验不通过时设置 e.Cancel = true */ };
 if (dlg.ShowDialogOn(this) == DialogResult.OK)
     ShowToast("保存成功", YuiToastKind.Success);
 ```
 
-### 后台线程安全推送（`Post*` 全家桶）
-
-工业采集线程无需手写 `InvokeRequired` / `BeginInvoke`，以下高频组件内置跨线程安全推送：
-
-- `YChamberView.PostSnapshot / PostTagValues / PostActuatorPosition / PostGasPort / PostValveOpenRatio / PostHeater(...)`（内置 Latest-Wins 高频帧合并）
-- `YChamberPanel.BindChamber(...)`、`YAxisModule.PostFeedback / PostPosition(...)`、`YThermalModule.PostTelemetry(...)`、`YVacuumModule.PostPressure(...)`、`YValveModule.PostState(...)`
-- `YLogView.Post(...)`、`YThermalZoneBar.PostZones(...)`、`YMotionJogPanel.PostFeedback(...)`
-- `YE84SignalPanel.PostPort(...)`、`YIoMonitor.PostState / PostStates(...)`、`YConnectionStatus.PostState(...)`
-- `YProgressBar.PostValue(...)`、`YStatusBadge.PostStatus(...)`、`YToast.Post(...)`、`YNotification.Post(...)`
-- `YFlowMonitor` 全部运行时状态方法、`YProcessCurveEditor.SetActualPoints`、`YVisionView.SetImage / SetOverlays`、`YGauge.SetValue`
-
 ---
 
-## 3. 主题、布局与后台线程 Post* 规范
+## 3. 主题模式、全局换主色与高 DPI 规范
 
-- **深浅主题切换**：设置 `YForm.ThemeMode = YuiThemeMode.Dark` 或 `YuiThemeMode.Light`，窗体内所有 Yui.Forms 控件会自动同步配色，且自动兼容 Windows 高对比度模式。
-- **边距与布局**：优先使用 WinForms 原生 `TableLayoutPanel`、`Dock`、`Anchor` 进行自适应布局；控件级内/外边距统一通过设计器属性 `YPadding` 与 `YMargin` 调整。
-- **设计器预览数据**：支持 `YPreviewData = true` 的复杂控件（如 `YWaferHeatmap`、`YProcessCurveEditor`、`YE84SignalPanel`、`YChamberCard`、`YMotionJogPanel` 等）可在设计器中预览模拟数据，运行时由业务代码替换。
-- **跨线程更新规范**：所有控件属性与刷新方法均要求在 WinForms UI 线程调用。PLC / 串口 / 相机等后台采集线程请通过 `BeginInvoke` 切回 UI 线程后再更新控件。
-
----
-
-## 3. YFlowEditor 节点流程编辑器
-
-`YFlowEditor` 默认开启**内嵌工作台**（`YShowWorkbench = true`），拖入窗体并设置 `Dock = DockStyle.Fill` 即可开箱即用：
-
-| 业务场景 | 推荐配置 |
-| --- | --- |
-| 开箱即用完整编辑 | 默认配置即可（内置顶部工具栏、左侧可折叠节点库、右侧实时属性检查器与右下角缩放条，窄窗自动折叠） |
-| 设备运行/只读监控 | `YReadOnly = true`（自动隐藏节点库与属性编辑面板，专注高亮执行状态与离线动画） |
-| 宿主自建外围壳子 | `YShowWorkbench = false`（退回纯净画布模式，按需单独控制 `YShowToolbar` / `YShowPalette` / `YShowInspector` / `YShowZoomBar`） |
-
-核心交互与快捷键：
-1. **新建与连线**：从左侧节点库单击添加或直接拖放到画布；也可**右键空白处**新建节点，或从空输出端口**拖线到空白处松手**弹出菜单自动创建并连接。
-2. **就地编辑**：**双击节点**或按 `F2` 原地改名；右侧属性检查器修改名称、延时、参数键、循环次数、配对节点与重试次数后**即时生效**。
-3. **画布操控**：`空格 + 左键` 或中键拖动画布，滚轮 / `Ctrl+±` / `Ctrl+0` 缩放，支持框选多选、`Delete` 批量删除、`Ctrl+C / Ctrl+V / Ctrl+D` 复制粘贴（保留组内连线）、`Ctrl+A` 全选与 `Ctrl+Z / Ctrl+Y` 撤销重做。
-4. **校验与持久化**：点击顶部 **排版** / **播放** 预览离线动画，通过 `SaveJson` / `LoadJson` 或 `SetDocument` 持久化版本化 JSON 配置。
-5. **生产运行监控（`YFlowMonitor`）**：拖入配套的 `YFlowMonitor` 加载同一份流程 JSON，在设备运行时调用 `MarkRunning / MarkCompleted / MarkWaiting / MarkFailed` 或 PLC 步号 `AdvanceTo` 即可自动渲染已走过（绿）、当前执行（蓝流光）、合流等待 `1/2`（黄）与故障（红），且内置跨线程安全。
-
-全部 10 种节点详解、监控器三态样式与颜色语义、3 种设备接入代码请见 [流程编排与生产监控指南](FlowGuide.md)；完整业务示范见 [节点流程示例](ApplicationExamples.md#节点流程示例)。
-
----
-
-## 4. YTreeGrid 树形与平面表格
-
-| 业务场景 | 推荐配置 |
-| --- | --- |
-| CEID → RPTID → VID、设备拓扑 | `YDisplayMode = YuiTreeGridDisplayMode.Tree`，为子节点指定父 ID |
-| VID / ECID / 报警或普通列表 | `YDisplayMode = YuiTreeGridDisplayMode.Flat`，首列按普通列对齐 |
-| 随窗口自适应宽度 | `Dock = Fill` + `YAutoColumnWidth = true`（需换行再开 `YAutoRowHeight`） |
-| 10 万行大表浏览 | 开启 `YPaginationEnabled = true`、设置 `YPageSize`，按键选中与定位 |
-| 双击/F2 单元格编辑 | 开启 `YAllowEditing = true` 并设置列 `Editable = true`，监听 `CellEditValidating` / `CellEditCommitted` |
+### 3.1 浅色 / 深色双主题
 
 ```csharp
-var tree = new YTreeGrid
-{
-    Dock = DockStyle.Fill,
-    YTreeColumnHeader = "CEID / RPTID / VID",
-    YPaginationEnabled = true,
-    YPageSize = 25
-};
-tree.SetColumns(new YuiTreeGridColumn("名称"), new YuiTreeGridColumn("状态"));
-tree.SetNodes(new[]
-{
-    new YuiTreeGridNode("ceid:1", null, "CEID 1"),
-    new YuiTreeGridNode("ceid:1/rpt:1001", "ceid:1", "RPTID 1001"),
-    new YuiTreeGridNode("ceid:1/rpt:1001/vid:1", "ceid:1/rpt:1001", "VID 1",
-        new object[] { "Clock", "在线" })
-});
-tree.TrySelectNode("ceid:1/rpt:1001/vid:1");
-Controls.Add(tree);
+// 切换整个主窗体及所有子控件、YPage、嵌套 YForm 的明暗主题
+this.YThemeMode = YuiThemeMode.Dark; // 或 YuiThemeMode.Light
 ```
 
-更多绑定、外部分页、固定列与合并编辑示例见 [树表格专项文档](examples/tree-grid-table.md)。
+当 `YForm.YChromeStyle = YuiFormChromeStyle.Custom` 且 `YShowThemeToggle = true` 时，标题栏右上角自带太阳/月亮按钮，用户可一键切换且自动兼容 Windows 高对比度模式。
 
----
+### 3.2 全局一键换主色（`YuiTheme.AccentColor`，v1.2.0）
 
-## 5. 半导体工艺、地图与视觉运动控件
-
-- **晶圆厚度 / TTV 热力图 (`YWaferHeatmap`)**：传入物理坐标采样点 `(XMm, YMm, Value)`，自动完成 IDW 平滑插值、TTV/均值/均匀性统计与悬停坐标探针。
-  ```csharp
-  var heatmap = new YWaferHeatmap { Dock = DockStyle.Fill, YWaferDiameterMm = 200, YUnit = "μm" };
-  heatmap.SetSamples([
-      new YuiWaferSamplePoint(0, 0, 725.4, "C0"),
-      new YuiWaferSamplePoint(60, 0, 726.8, "E1"),
-      new YuiWaferSamplePoint(-60, 0, 723.9, "W1")
-  ]);
-  ```
-- **多通道工艺曲线 (`YProcessCurveEditor`)**：支持左右双 Y 轴同步绘制理论 Ramp-Soak 配方曲线与虚线实测曲线，可拖拽圆点实时调参。
-- **SEMI E84 握手信号 (`YE84SignalPanel`)**：采用零分配 `[Flags]` 位掩码 `YuiE84Signals` 高频刷新 1–6 联 LoadPort，自动按 `OHT → 设备` / `设备 → OHT` 分组并标红 `ES` 异常。
-- **多腔体 2D/2.5D 看板与可视化组装 (`YChamberView` + `YChamberPanel` + 4 个单 HWND 模组条)**：`YChamberView` 支持 6 种预设模板（`Bonding / Process / Cooling / LoadLock / Bake / Empty`）3 秒搭出 4~8 腔总览，双击放大详图，点击 `YEditLayout` 或调用 `OpenAssemblerDialog()` 打开所见即所得可视化组装工作台，支持按 ID 批量 `PostSnapshot`、点位字典 `PostTagValues`、超时看门狗 `YStaleAfterSeconds` 及 `YChamberPanel.BindChamber(view)` 一行联动（详见 [多腔体看板与组装指南](ChamberGuide.md)）。
-- **工艺腔室状态卡片 (`YChamberCard`)**：一套卡片适配键合腔、解键合腔、热盘、冷盘与涂胶清洗工位，集中展示状态胶囊、在片晶圆、进度条与 2 列 PV/SV 指标。
-- **视觉、运动与热工**：`YWaferMap`（Die 级晶圆图）、`YTrayMap`（二维矩阵料盘）、`YVisionView`（像素探测 + 矩形/圆形/旋转框 ROI）、`YMotionJogPanel`（失焦/报警自动急停点动面板）、`YThermalZoneBar`（32 路温区偏差棒图）、`YGauge`（线性/对数高真空仪表），以及 `YLoadPortMap`、`YRobotArmView`、`YTrendChart`、`YIoMonitor`、`YAlarmList`、`YHexView`、`YReplayTimeline`。
-
----
-
-## 6. Element Plus 导航、触控键盘与分级权限
-
-- **导航与非阻塞反馈**：使用 `YTabControl`（Line/Card/Pill 三样式 + 角标）、`YNavMenu`（分组折叠 + 窄栏模式）与 `YToast`（无焦点抢占提示条）。
-- **统一无边框圆角弹窗**：`YDialog`（确认 / 高危二次校验 / 输入）、`YSoftKeypad`（4×4 触控数字键盘，支持 `YSoftKeypad.Edit(numericUpDown)`）、`YVirtualKeyboard`（QWERTY 触控全键盘，支持 `YVirtualKeyboard.Edit(textBox)`）。
-- **分级权限会话**：顶栏嵌入 `YAuthStatusBar` 显示当前用户、角色胶囊与自动降权倒计时，点击“切权/登录”时拉起 `YLoginDialog` 完成校验与权限切换。
+通过一行代码即可将全库主色从默认蓝切换为任意品牌色，所有已打开的 `YForm`、Win11 DWM 边框及全部 76 个控件实时无闪烁刷新：
 
 ```csharp
-var authBar = new YAuthStatusBar { Dock = DockStyle.Top, Height = 42 };
-authBar.LoginRequested += (_, _) =>
+// 方式 A：使用 6 套内置预设色板（DefaultBlue / Emerald / Violet / Amber / Cyan / Rose）
+YuiTheme.ApplyPreset(YuiAccentPreset.Emerald);
+
+// 方式 B：指定任意自定义品牌色（自动校准深浅模式亮度，并按 WCAG 相对亮度计算高对比度前景色 OnAccent）
+YuiTheme.AccentColor = Color.FromArgb(0x0E, 0xA5, 0xE9);
+
+// 恢复默认 Element Plus 工程蓝
+YuiTheme.ResetAccent();
+
+// 可选：低配工控机可关闭 60fps 过渡与加载旋转动画
+YuiTheme.EnableAnimations = false;
+```
+
+### 3.3 布局、设计器预览与高 DPI 规范
+
+- **自适应布局**：优先组合 `TableLayoutPanel`、`Dock`、`Anchor`，控件级内/外边距统一使用设计器属性 `YPadding` / `YMargin`。
+- **设计器模拟预览**：复杂工业控件支持在属性窗口将 `YPreviewData` 设为 `true` 实时预览假数据，运行时自动还原空白由业务代码喂数。
+- **高 DPI 支持**：在项目 `.csproj` 中配置 `<ApplicationHighDpiMode>PerMonitorV2</ApplicationHighDpiMode>`（.NET 8+），`YForm`、`YPage`、`YModalForm`、浮层弹窗与全部自绘控件在 `100% / 125% / 150% / 200%` 缩放及跨屏移动下自动重算字体、线宽与边界。
+
+---
+
+## 4. 零依赖矢量图标体系（YuiIcons 与 4 大高频控件）
+
+`YuiIcons` 内置 **60 个纯 GDI+ 矢量线性图标（`YuiIconKind`）**，零图片资源依赖、自动随主题色与 DPI 清晰缩放。
+
+### 4.1 四个高频控件原生接入（v1.2.0）
+
+```csharp
+// 1. YButton：矢量图标 + 左右位置 + 内联加载环（YLoading=true 自动防重复点击）
+var saveBtn = new YButton
 {
-    var options = new YuiLoginDialogOptions { InitialUserName = "eng01", DefaultRole = YuiUserRole.Engineer };
-    if (YLoginDialog.Show(this, options, out YuiLoginResult? res) && res is not null)
-        authBar.SetSession(new YuiAuthSession(res.UserName, res.Role, res.UserName, TimeSpan.FromMinutes(15)));
+    Text = "保存配方",
+    YIcon = YuiIconKind.Save,
+    YIconPosition = YuiButtonIconPosition.Left,
+    YVariant = YuiButtonVariant.Primary
+};
+saveBtn.Click += async (_, _) =>
+{
+    saveBtn.YLoading = true;
+    await SaveAsync();
+    saveBtn.YLoading = false;
+};
+
+// 2. YNavMenu：带矢量图标的导航项（折叠窄栏模式自动居中显示矢量图标）
+navMenu.SetItems([
+    new YuiNavItem("overview", "设备总览", YuiIconKind.Home, "运行监控"),
+    new YuiNavItem("chamber", "腔体看板", YuiIconKind.Cpu, "运行监控"),
+    new YuiNavItem("alarms", "报警历史", YuiIconKind.Bell, "运行监控", badgeText: "3"),
+    new YuiNavItem("params", "参数配方", YuiIconKind.Sliders, "系统维护")
+]);
+
+// 3. YTabControl：顶部或左侧页签带前置矢量图标
+tabControl.SetTabs([
+    new YuiTabItem("trend", "实时趋势", YuiIconKind.Activity, trendPage),
+    new YuiTabItem("config", "通道配置", YuiIconKind.Settings, configPage)
+]);
+
+// 4. YTextBox：前置图标 + 一键清空 + 密码明文切换眼睛（单 HWND 零额外子控件）
+var searchBox = new YTextBox
+{
+    YPrefixIcon = YuiIconKind.Search,
+    YClearable = true,
+    YPlaceholderText = "搜索点位或设备编号"
+};
+var pwdBox = new YTextBox
+{
+    YPrefixIcon = YuiIconKind.Lock,
+    YShowPasswordToggle = true,
+    UseSystemPasswordChar = true
 };
 ```
+
+### 4.2 全部 60 个内置图标速查（`YuiIconKind`）
+
+| 分类 | 枚举值 |
+| --- | --- |
+| **状态与反馈** | `None`, `Check`, `Close`, `Info`, `Success`, `Warning`, `Error`, `Bell`, `Shield`, `Activity` |
+| **通用操作** | `Plus`, `Minus`, `Search`, `Refresh`, `Edit`, `Delete`, `Copy`, `Save`, `Upload`, `Download`, `Undo`, `Redo`, `Filter`, `More` |
+| **方向与视图** | `ChevronLeft`, `ChevronRight`, `ChevronUp`, `ChevronDown`, `ZoomIn`, `ZoomOut`, `Fullscreen`, `List`, `Grid`, `Layers` |
+| **设备与运行控制** | `Play`, `Pause`, `Stop`, `Power`, `Link`, `Unlink`, `Cpu`, `Database`, `Chart`, `Wrench`, `Sliders`, `Terminal`, `Printer` |
+| **导航、文件与账号** | `Home`, `Folder`, `File`, `User`, `Lock`, `Key`, `Eye`, `EyeOff`, `Calendar`, `Clock`, `Settings`, `Sun`, `Moon` |
+
+> 自定义控件中也可以直接调用 `YuiIcons.Draw(g, YuiIconKind.Cpu, rect, color)` 或 `YuiIcons.DrawSpinner(g, rect, color, angle)` 绘制任意尺寸的矢量图标。
+
+---
+
+## 5. 后台线程安全推送规范（Post* 全家桶）
+
+PLC / 串口 / 相机 / SECS 等后台线程更新 UI 时，优先使用控件内置的跨线程安全 `Post*` 方法（无需手写 `InvokeRequired` / `BeginInvoke`）：
+
+| 场景分类 | 控件与线程安全方法 |
+| --- | --- |
+| **多腔体看板与单 HWND 模组** | `YChamberView.PostSnapshot / PostTagValues / PostActuatorPosition / PostGasPort / PostValveOpenRatio / PostHeater`（内置 Latest-Wins 高频帧合并）、`YChamberPanel.BindChamber`、`YAxisModule.PostFeedback / PostPosition`、`YThermalModule.PostTelemetry`、`YVacuumModule.PostPressure`、`YValveModule.PostState` |
+| **生产流程监控** | `YFlowMonitor.MarkRunning / MarkCompleted / MarkWaiting / MarkFailed / AdvanceTo / SyncFromExecution` |
+| **设备状态与日志** | `YLogView.Post`、`YIoMonitor.PostState / PostStates`、`YConnectionStatus.PostState`、`YProgressBar.PostValue`、`YStatusBadge.PostStatus`、`YE84SignalPanel.PostPort`、`YThermalZoneBar.PostZones`、`YMotionJogPanel.PostFeedback` |
+| **通知与提示** | `YToast.Post` / `YForm.ShowToast` / `YPage.ShowToast`、`YNotification.Post` |
+
+> 其余标准 WinForms 属性（如 `Label.Text`、`DataGridView` 数据源替换）请仍遵循 WinForms 规范，通过 `BeginInvoke` 切回 UI 线程后更新。
+
+---
+
+## 6. 核心专题导航
+
+以下复杂能力均拆分为独立深度指南，避免主手册冗长：
+
+- **半导体多腔体看板、可视化组装与 PLC 遥测**：[ChamberGuide.md](ChamberGuide.md)（`YChamberView` 6 预设、可视化组装工作台、Latest-Wins 高频遥测、`YChamberPanel` + 4 个单 HWND 模组与 JSON 模板复用）
+- **节点流程编排与生产监控**：[FlowGuide.md](FlowGuide.md)（`YFlowEditor` 10 种节点详解、`YFlowMonitor` 5 色状态语义与 3 种工业现场接入范式）
+- **虚拟树表与 10 万行平面表**：[examples/tree-grid-table.md](examples/tree-grid-table.md)（CEID/RPTID/VID 层级绑定、普通表模式、服务器分页、固定列、单元格合并与编辑）
+- **设备故障回放 XML 协议**：[device-replay.md](device-replay.md)（`YReplayTimeline` 采样/报警/报文 XML 规范与长稳压测）
+- **全部 76 个控件实拍图与最小代码**：[ControlGallery.md](ControlGallery.md) · [ControlExamples.md](ControlExamples.md) · [ApplicationExamples.md](ApplicationExamples.md)
 
 ---
 
 ## 7. 常见问题排查
 
-| 现象 | 检查项 |
+| 现象 | 排查与解决方法 |
 | --- | --- |
-| 工具箱未出现 `Yui.Forms` 分组 | 确认窗体位于已引用 `Yui.Forms` 的 WinForms 项目中，重新生成后重启设计器标签页。 |
-| `YForm` 没显示副标题或主题切换按钮 | 将 `YForm.YChromeStyle` 设为 `Custom`（默认 `System` 使用 Windows 原生 DWM 标题栏）。 |
-| `YBadge` / `YTag` / `YCheckBox` 无法拉大 | 这类控件默认 `AutoSize = true` 紧贴内容；如需手动指定固定尺寸，将 `AutoSize` 设为 `false`。 |
-| `YAlert` 多行描述文字显示不全 | 开启 `YAutoHeight = true` 自动撑高；固定高度场景下控件会自动整行截断并在悬停时弹出完整文本气泡。 |
-| 表格填满容器但列宽未自适应 | `Dock = Fill` 控制外框；开启 `YAutoColumnWidth = true` 让列宽跟随容器。 |
-| 跨线程刷新抛出异常 | 优先调用控件内置的 `Post*` 线程安全方法，或使用 `BeginInvoke` 切回 UI 线程。 |
-| 双击表格无法进入编辑 | 检查 `YAllowEditing = true`、目标列的 `Editable = true`，合并格需额外开启 `YAllowMergedCellEditing`。 |
-| 找不到手册中的新控件/属性 | 对照 [版本更新](../CHANGELOG.md) 核对项目当前安装的 NuGet 包版本是否为 `1.1.1`。 |
+| 工具箱未出现 `Yui.Forms` 分组 | 确认项目已引用 `Yui.Forms`，重新生成一次后关闭并重新打开窗体设计器。 |
+| `YForm` 没显示副标题或明暗切换按钮 | 将 `YForm.YChromeStyle` 设为 `Custom`（默认 `System` 使用 Windows 原生 DWM 标题栏）。 |
+| 修改 `YuiTheme.AccentColor` 后个别自定义颜色没变 | 自定义绘制处请通过 `YuiPalette` / 控件自带主题属性随主题刷新；系统高对比度模式下会自动遵循系统高亮色。 |
+| `YTextBox` 设置 `YPrefixIcon` / `YClearable` 没生效 | 前后缀图标仅适用于单行模式（`Multiline = false`）；`YClearable` 仅在非只读、启用且存在文本时显示 `×`。 |
+| `YBadge` / `YTag` / `YCheckBox` 无法手动拉大 | 默认 `AutoSize = true` 贴合内容；如需固定尺寸，将 `AutoSize` 设为 `false`。 |
+| `YAlert` 多行描述显示不全 | 开启 `YAutoHeight = true` 自动撑高；固定高度时会自动整行截断并在悬停弹出完整气泡。 |
+| 表格填满容器但列宽未自适应 | `Dock = Fill` 仅控制外框；需同时开启 `YAutoColumnWidth = true`。 |
+| 双击表格无法进入编辑 | 检查 `YAllowEditing = true` 且目标列 `Editable = true`；合并单元格还需开启 `YAllowMergedCellEditing`。 |
+| 找不到手册中的新控件或新属性 | 对照 [版本更新](../CHANGELOG.md) 确认当前项目安装的 NuGet 包版本为最新 **`1.2.0`**。 |
 
 ---
 
 ## 8. 问题反馈与联系作者
 
-如果你在接入、调试或二次开发过程中遇到任何疑问，欢迎随时联系：
-
-- **GitHub Issues**（推荐，请附上 `Yui.Forms` 版本、目标框架与复现步骤）：[https://github.com/yuisuki/Yui.Form/issues](https://github.com/yuisuki/Yui.Form/issues)
-- **作者邮箱**：`yuisukir@qq.com`
+- **GitHub Issues**（建议附上 `Yui.Forms` 版本、目标框架与复现步骤）：https://github.com/yuisuki/Yui.Form/issues
+- **作者邮箱**：`yuisukir@qq.com` / `yuisukir@gmail.com`

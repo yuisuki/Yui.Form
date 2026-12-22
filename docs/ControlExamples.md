@@ -1,6 +1,8 @@
 # 逐控件 C# 示例
 
-以下示例使用 Y 前缀的控件类型。安装、命名空间和窗体添加方式见 [使用手册](UserGuide.md)。流程编辑与树表格各有独立章节。
+[项目主页](../README.md) · [使用手册](UserGuide.md) · [多腔体看板](ChamberGuide.md) · [流程编排与监控](FlowGuide.md) · [控件图鉴](ControlGallery.md) · [综合业务案例](ApplicationExamples.md) · [版本更新](../CHANGELOG.md)
+
+> 本页收录**单个控件复制即用的最小 C# 示例**（统一使用 `Y` 前缀类型）。系统入门、三层架构与 60 个 `YuiIcons` 速查见 [使用手册](UserGuide.md)；多控件组合场景见 [综合业务案例](ApplicationExamples.md)。
 
 ## 用字典接入数据
 
@@ -21,15 +23,18 @@ yuiTrendChart1.AppendSamples(sampleTime, new Dictionary<string, double> { ["pres
 
 ![YForm 主题窗体](images/controls/YForm.png)
 
-**主题窗体**。用 `YThemeMode` 切换主题，子控件会自动更新配色。将示例窗体传给 WinForms 的 `Application.Run`，或在现有窗体中继承 `YForm`。
+**主题窗体**。用 `YThemeMode` 切换浅/深主题，`YChromeStyle = Custom` 启用 Element Plus 自绘标题栏与主题按钮，全局品牌主色可通过 `YuiTheme.ApplyPreset` / `YuiTheme.AccentColor` 一行切换。
 
 ```csharp
-var control = new YForm { Text = "设备监控", YThemeMode = YuiThemeMode.Dark };
-control.Controls.Add(new YButton { Text = "打开监控", Location = new Point(24, 64) });
-control.Controls.Add(new Label
+YuiTheme.ApplyPreset(YuiAccentPreset.Cyan); // 可选：全局切换品牌主色
+var control = new YForm
 {
-    Text = "设备监控", Location = new Point(24, 24), AutoSize = true
-});
+    Text = "设备监控",
+    YThemeMode = YuiThemeMode.Dark,
+    YChromeStyle = YuiFormChromeStyle.Custom,
+    YShowThemeToggle = true
+};
+control.Controls.Add(new YButton { Text = "打开监控", YIcon = YuiIconKind.Play, Location = new Point(24, 64) });
 ```
 
 ### YCard
@@ -48,24 +53,45 @@ control.Controls.Add(new Label { Dock = DockStyle.Bottom, Text = "本班已完�
 
 ![YButton 样式按钮](images/controls/YButton.png)
 
-**样式按钮**。用 `YVariant` 设置按钮外观，业务操作通过原生 `Click` 事件接入。
+**样式按钮**。用 `YVariant` 设置样式，`YIcon` / `YIconPosition` 内嵌矢量图标，`YLoading` 开启旋转加载环并自动拦截重复点击。
 
 ```csharp
-var control = new YButton { Text = "保存设置", YVariant = YuiButtonVariant.Primary };
-control.Click += (_, _) => MessageBox.Show("设置已保存");
+var control = new YButton
+{
+    Text = "保存设置",
+    YVariant = YuiButtonVariant.Primary,
+    YIcon = YuiIconKind.Save,
+    YIconPosition = YuiButtonIconPosition.Left
+};
+control.Click += async (_, _) =>
+{
+    control.YLoading = true;
+    await Task.Delay(800);
+    control.YLoading = false;
+};
 ```
 
 ### YTextBox
 
 ![YTextBox 文本输入](images/controls/YTextBox.png)
 
-**文本输入**。可用 `YInputState` 表示警告或错误，通过原生 `Text` 和 `TextChanged` 读取或监听输入。
+**文本输入**。单行模式原生支持 `YPrefixIcon`（前置图标）、`YClearable`（右侧一键清空 `×`）与 `YShowPasswordToggle`（密码明文切换眼睛），可用 `YInputState` 标示警告或错误。
 
 ```csharp
-var control = new YTextBox
+var search = new YTextBox
 {
-    YVariant = YuiInputVariant.Outlined, PlaceholderText = "输入设备地址",
+    YVariant = YuiInputVariant.Outlined,
+    YPrefixIcon = YuiIconKind.Search,
+    YClearable = true,
+    YPlaceholderText = "输入设备地址",
     Text = "192.168.1.10"
+};
+
+var password = new YTextBox
+{
+    YPrefixIcon = YuiIconKind.Lock,
+    YShowPasswordToggle = true,
+    UseSystemPasswordChar = true
 };
 ```
 
@@ -508,29 +534,29 @@ var control = new YWaferView
 
 ### YTabControl
 
-**现代扁平选项卡**。支持 `Line`、`Card`、`Pill` 三种样式和 `Top` / `Left` 两种排列，支持深浅主题、红点/数量徽标与键盘导航。
+**现代扁平选项卡**。支持 `Line`、`Card`、`Pill` 三种样式和 `Top` / `Left` 两种排列，支持矢量图标（`YuiIconKind`）、红点/数量徽标与键盘导航。
 
 ```csharp
 var tabs = new YTabControl { Dock = DockStyle.Fill, YTabStyle = YuiTabStyle.Line };
 tabs.SetTabs(new[]
 {
-    new YuiTabItem("monitor", "实时监控", monitorPanel),
-    new YuiTabItem("alarms", "未确认报警", alarmPanel, badgeText: "3", badgeSeverity: YuiSeverity.Error)
+    new YuiTabItem("monitor", "实时监控", YuiIconKind.Activity, monitorPanel),
+    new YuiTabItem("alarms", "未确认报警", YuiIconKind.Bell, alarmPanel, badgeText: "3", badgeSeverity: YuiSeverity.Error)
 });
 tabs.SetBadge("alarms", "5", YuiSeverity.Error);
 ```
 
 ### YNavMenu
 
-**可折叠侧边导航栏**。支持分组折叠、展开/窄栏切换（`YCollapsed`）、权限禁用态与徽标提示，适用于多工位上位机主框架。
+**可折叠侧边导航栏**。支持分组折叠、前置矢量图标、展开/窄栏居中图标切换（`YCollapsed`）、权限禁用态与徽标提示，适用于多工位上位机主框架。
 
 ```csharp
 var nav = new YNavMenu { Dock = DockStyle.Left, YExpandedWidth = 200 };
 nav.SetItems(new[]
 {
-    new YuiNavItem("overview", "设备总览", "运行监控", "总"),
-    new YuiNavItem("alarms", "报警历史", "运行监控", "报", badgeText: "2"),
-    new YuiNavItem("motion", "伺服调试", "设备维护", "轴")
+    new YuiNavItem("overview", "设备总览", YuiIconKind.Home, "运行监控", "总"),
+    new YuiNavItem("alarms", "报警历史", YuiIconKind.Bell, "运行监控", "报", badgeText: "2"),
+    new YuiNavItem("motion", "伺服调试", YuiIconKind.Sliders, "设备维护", "轴")
 });
 nav.SelectedItemChanged += (_, _) => SwitchPage(nav.SelectedKey);
 ```

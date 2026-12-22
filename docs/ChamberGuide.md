@@ -1,6 +1,6 @@
 # Yui.Forms 多腔体看板、可视化组装与高频遥测指南
 
-[项目主页](../README.md) · [使用手册](UserGuide.md) · [控件图鉴](ControlGallery.md) · [逐控件示例](ControlExamples.md) · [版本更新](../CHANGELOG.md)
+[项目主页](../README.md) · [使用手册](UserGuide.md) · [流程编排与监控](FlowGuide.md) · [控件图鉴](ControlGallery.md) · [逐控件示例](ControlExamples.md) · [版本更新](../CHANGELOG.md)
 
 `Yui.Forms 1.1.0` 新增了一套专为半导体与高端真空工艺设备打造的 **6 控件腔体体系**：既支持 **4~8 腔整机总览看板** 选预设 3 秒成型，也支持 **所见即所得可视化组装工作台** 定制非标腔体，并内置 **工业级 Latest-Wins 高频 PLC 遥测传输层**。
 

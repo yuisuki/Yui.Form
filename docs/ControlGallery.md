@@ -1,6 +1,8 @@
 # Yui.Forms 控件图鉴
 
-下图来自 Yui.Forms 1.1.0 的实际 WinForms 渲染（共 76 个公开控件）。每个控件的用法链接会打开对应的 C# 示例。
+[项目主页](../README.md) · [使用手册](UserGuide.md) · [多腔体看板](ChamberGuide.md) · [流程编排与监控](FlowGuide.md) · [逐控件示例](ControlExamples.md) · [版本更新](../CHANGELOG.md)
+
+下图来自 Yui.Forms 的实际 WinForms 渲染（共 **76 个公开控件**）。每个控件的「使用方法」链接会直接跳到对应的最小 C# 示例。
 
 - [多腔体看板与设备模组（v1.1.0）](#多腔体看板与设备模组v110)
 - [节点流程](#节点流程)

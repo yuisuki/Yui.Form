@@ -1,5 +1,7 @@
 # YTreeGrid 平面表与树表
 
+[项目主页](../../README.md) · [使用手册](../UserGuide.md) · [多腔体看板](../ChamberGuide.md) · [流程编排与监控](../FlowGuide.md) · [逐控件示例](../ControlExamples.md) · [版本更新](../../CHANGELOG.md)
+
 在 VS 属性窗口的 **Yui.Forms** 分类设置 **显示模式**。CEID 页使用 `Tree`，通过父节点 ID 建立 CEID → RPTID → VID 的层级。VID、ECID 页可以使用 `Flat`，每条记录占一行，首列使用普通单元格对齐。现有数据绑定、注解、JSON 和字典入口均可继续使用。平面模式也会显示输入中的子节点。
 
 ## 普通表格示例
@@ -160,5 +162,3 @@ searchBox.TextChanged += (_, _) => paging.SetFilter(searchBox.Text);
 ```
 
 返回数据时使用该次查询的原始请求对象。若用户已触发新查询，旧响应会被忽略。失败时 `ErrorText` 提供错误原因，并保留上次成功的数据。示例中的 `await` 回到窗体线程，其他后台调用方式需要通过 `BeginInvoke` 把结果交给 UI 线程。
-
-[开发计划和性能验收](../TreeGridFeaturePlan.md)

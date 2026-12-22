@@ -1,6 +1,8 @@
 # 应用接入示例
 
-从 [使用手册](UserGuide.md) 安装并添加控件后，按场景查阅数据绑定、设备状态、流程编辑与回放示例。
+[项目主页](../README.md) · [使用手册](UserGuide.md) · [多腔体看板](ChamberGuide.md) · [流程编排与监控](FlowGuide.md) · [控件图鉴](ControlGallery.md) · [逐控件示例](ControlExamples.md) · [版本更新](../CHANGELOG.md)
+
+> 本页聚焦**多控件组合的业务场景接入**（报警分页、通讯报文、配方差异、工序/联锁、点位运动、多联 LoadPort 与流程回放）。如果是第一次安装或查找单控件最小代码，建议先看 [使用手册](UserGuide.md) 与 [逐控件示例](ControlExamples.md)。
 
 ## 控件
 
